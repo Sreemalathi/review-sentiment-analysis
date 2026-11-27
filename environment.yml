@@ -1,0 +1,17 @@
+name: velox-sentiment-env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - matplotlib
+  - seaborn
+  - scikit-learn
+  - python-dotenv
+  - pyyaml
+  - ipykernel
+  - pip
+  - pip:
+      - ollama
+      - groq

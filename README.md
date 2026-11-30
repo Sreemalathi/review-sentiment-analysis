@@ -1,6 +1,6 @@
-# Review Sentiment Analysis: Comparing 4 Models for Restaurant Review Scoring
+# Review Sentiment Analysis: Restaurant Review Scoring
 
-## What this project does
+## Project Overview
 
 This project scores restaurant reviews with AI models and checks which model is the best. Each review is scored from -1 (very negative) to +1 (very positive) for five aspects: **overall, food, service, price and ambiance**. An aspect is left blank when the review does not mention it.
 
@@ -8,8 +8,8 @@ I compared four models on 50 reviews that I labelled by hand:
 
 | Type | Model |
 |---|---|
-| Local (Ollama, runs on my laptop) | Llama 3.2 |
-| Local (Ollama, runs on my laptop) | Gemma 3 12B |
+| Local | Llama 3.2 |
+| Local | Gemma 3 12B |
 | Cloud | GPT-OSS 120B (Groq) |
 | Cloud | Claude Haiku 5.5 (Anthropic) |
 
@@ -25,8 +25,8 @@ I compared four models on 50 reviews that I labelled by hand:
 **How to read the metrics**
 
 - **MAE** (mean absolute error): the average gap between the model score and my score. Lower is better. It is only counted where both of us gave a score.
-- **Recall**: of the aspects I scored, how many did the model also score. Higher is better.
-- **False alarms**: the model gave a score where I left the aspect blank.
+- **Recall**: of the aspects i scored, how many did the model also score. Higher is better.
+- **False alarms**: the model gave a score where i left the aspect blank.
 - **Scores out of range**: scores outside -1 to +1. I treat them as invalid.
 - **Backlog**: average seconds per review x 50,000 reviews, shown in hours.
 - **Cost**: average tokens per review x the price per 1 million tokens.
@@ -38,7 +38,7 @@ I compared four models on 50 reviews that I labelled by hand:
 3. Gemma is also the slowest model: about 14 seconds per review, so 50,000 reviews would take about 8 days.
 4. GPT-OSS 120B and Claude Haiku 5.5 both have the best MAE (0.19). Haiku found the most aspects (99%).
 5. GPT-OSS is the fastest (16 hours for 50,000 reviews, $18.92). Haiku is cheaper (31 hours, $15.10).
-6. My choice is **Claude Haiku 5.5**: best accuracy, highest recall and the lowest cost. If speed matters most, GPT-OSS is the better choice.
+6. Claude Haiku 5.5 gives better accuracy, highest recall and the lowest cost. If speed matters most, GPT-OSS is the better choice.
 
 ## Project structure
 
@@ -71,14 +71,14 @@ Each model run creates two files: an **aspects** file (the scores) and a **metad
 
 ## Tools
 
-Python, pandas, seaborn, Pydantic, Ollama, Groq API, Anthropic API, JupyterLab.
+Python, pandas, seaborn, Pydantic, Ollama, Groq API, Anthropic API.
 
 ## Limits of this comparison
 
-- Only 50 reviews, labelled by one person (me), so small differences such as 0.19 against 0.20 are not reliable.
+- Only 50 reviews, labelled by one person, so small differences such as 0.19 against 0.20 are not reliable.
 - Prices are from November 2026 and can change.
 - Local speed depends on my laptop (MacBook Air, 16 GB RAM).
 
 ## About
-
-Built by Sree as part of the WBS Coding School Data Analytics with AI bootcamp.
+Sree Malathi Elancheralathan
+Data Analyst
